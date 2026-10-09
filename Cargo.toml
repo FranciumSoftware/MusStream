@@ -18,9 +18,9 @@ rodio = {
         "hound",
         "symphonia-all",
     ]
-}             # Gère le décodage audio et la carte son
-stream-download = "0.24"   # Télécharge et bufferise le flux HTTPS de manière transparente
-tokio = { version = "1.0", features = ["full"] } # Gère l'asynchronisme requis pour l
+}
+stream-download = "0.24"
+tokio = { version = "1.0", features = ["full"] }
 slint = {version = "1.17.0", features = ["renderer-winit-skia"]}
 image = "0.24"
 reqwest = { version = "0.13.4", features = ["blocking"]}

@@ -102,3 +102,35 @@ pub fn search_musics(db: &DbManager, term: &str) -> Result<Vec<MusicsDisplayed>,
     }
     Ok(musics)
 }
+/**
+ * @brief Get a random list of musics from the database.
+ * @param db The database manager.
+ * @param count The number of musics to retrieve.
+ * @return A vector of `MusicsDisplayed` structs.
+ */
+pub fn get_random_musics(
+    db: &DbManager,
+    count: usize,
+) -> Result<Vec<MusicsDisplayed>, sqlite::Error> {
+    let query = "SELECT id, title, artist, album, url, cover FROM musics ORDER BY RANDOM() LIMIT ?";
+    let mut stmt = db.connection.prepare(query)?;
+    stmt.bind((1, count as f64))?;
+    let mut musics = Vec::new();
+    while let Ok(State::Row) = stmt.next() {
+        let id: i64 = stmt.read(0)?;
+        let title = stmt.read(1)?;
+        let artist = stmt.read(2)?;
+        let album = stmt.read(3)?;
+        let url = stmt.read(4)?;
+        let url_cover = stmt.read(5)?;
+        musics.push(MusicsDisplayed {
+            id: id as i32,
+            title,
+            artist,
+            album,
+            url,
+            url_cover,
+        });
+    }
+    Ok(musics)
+}

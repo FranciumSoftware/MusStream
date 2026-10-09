@@ -1,7 +1,7 @@
 import { Button, VerticalBox, Slider, LineEdit, ListView } from "std-widgets.slint";
 import { HomePage } from "./pages/home.slint";
 import { SourcePage } from "./pages/sources.slint";
-import { Theme } from "./properties.slint";
+import { Theme, MusicsDisplayed } from "./properties.slint";
 import {Icon, Icons} from "./components/icon.slint";
 import { IconButton } from "./components/iconButton.slint";
 import { SidebarItem } from "./components/sidebar.slint";
@@ -13,15 +13,7 @@ export struct Source {
     name: string,
     url: string,
 }
-export struct MusicsDisplayed {
-    id: int,
-    title: string,
-    url: string,
-    artist: string,
-    album: string,
-    cover_url: string,
-    cover: image,
-}
+
 
 export component MainWindow inherits Window {
     min-height: 480px;
@@ -39,6 +31,7 @@ export component MainWindow inherits Window {
     callback search(string);
     callback hide_search_field();
     callback play_music(string, string, string, string, string);
+    callback get_discover();
     in-out property <bool> is-changing: false;
     in-out property <float> maxtime: 0;
     in-out property <float> currenttime: 0;
@@ -50,7 +43,10 @@ export component MainWindow inherits Window {
     in-out property <string> album;
 
     in property <[Source]> sources;
+
+    // Properties used to show some music with all needed infos
     in property <[MusicsDisplayed]> musics;
+    in property <[MusicsDisplayed]> random_musics;
 
 
     property <string> current_title: "";
@@ -169,7 +165,7 @@ export component MainWindow inherits Window {
                         padding-top: 10px;
                         SidebarItem {
                             icon: Icons.Home;
-                            label: "Accueil";
+                            label: "Home";
                             active: current-page == 0;
                             clicked => {
                                 current-page = 0;
@@ -178,7 +174,7 @@ export component MainWindow inherits Window {
 
                         SidebarItem {
                             icon: Icons.Library;
-                            label: "Bibliothèque";
+                            label: "Library";
                             active: current-page == 1;
                             clicked => {
                                 current-page = 1;
@@ -187,7 +183,7 @@ export component MainWindow inherits Window {
 
                         SidebarItem {
                             icon: Icons.Settings;
-                            label: "Paramètres";
+                            label: "Settings";
                             active: current-page == 2;
                             clicked => {
                                 current-page = 2;
@@ -210,7 +206,9 @@ export component MainWindow inherits Window {
                 background: Theme.background-first;
             horizontal-stretch: 1;
 
-                if current-page == 0: HomePage { }
+                if current-page == 0: HomePage {
+                    musics: root.random_musics;
+                }
                 if current-page == 1: Rectangle {
                     Text {
                         text: "Page Bibliothèque";

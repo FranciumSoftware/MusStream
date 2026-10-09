@@ -205,6 +205,50 @@ async fn main() -> Result<(), slint::PlatformError> {
             }
         });
     });
+    {
+        let ui_weak_discover = ui.as_weak();
+        let db = db::init::connect();
+        let musics = interactivity::home::get_discover(&db);
+        let cover_urls: Vec<(i32, String)> = musics
+            .iter()
+            .map(|music| (music.id, music.url_cover.clone()))
+            .collect();
+        let _ = ui_weak_discover.upgrade_in_event_loop(move |ui| {
+            let music_vec: Vec<MusicsDisplayed> = musics
+                .into_iter()
+                .map(|m: DbMusicsDisplayed| MusicsDisplayed {
+                    id: m.id,
+                    title: m.title.into(),
+                    artist: m.artist.into(),
+                    album: m.album.into(),
+                    url: m.url.into(),
+                    cover_url: m.url_cover.into(),
+                    cover: slint::Image::default(), // Transmitting Image bytes to show it in the list
+                })
+                .collect();
+            ui.set_random_musics(slint::ModelRc::new(VecModel::from(music_vec)));
+        });
+        for (index, (music_id, cover_url)) in cover_urls.into_iter().enumerate() {
+            let ui_weak = ui.as_weak();
+            tokio::spawn(async move {
+                let Some((raw, width, height)) = load_image_bytes_async(cover_url).await else {
+                    return;
+                };
+                let _ = ui_weak.upgrade_in_event_loop(move |ui| {
+                    let model = ui.get_random_musics();
+                    let Some(mut music) = model.row_data(index) else {
+                        return;
+                    };
+                    if music.id != music_id {
+                        return;
+                    }
+                    let buffer = slint::SharedPixelBuffer::clone_from_slice(&raw, width, height);
+                    music.cover = slint::Image::from_rgba8(buffer);
+                    model.set_row_data(index, music);
+                });
+            });
+        }
+    }
 
     let _ = ui.run();
     player::stop();
