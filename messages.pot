@@ -1,0 +1,108 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-10-17 11:03+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\mainwindow.slint:123
+msgctxt "MainWindow"
+msgid "search_placeholder"
+msgstr "Search title, arist or album..."
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\mainwindow.slint:137
+msgctxt "MainWindow"
+msgid "aria_search_button"
+msgstr "Search button"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\mainwindow.slint:182
+msgctxt "MainWindow"
+msgid "home_page"
+msgstr "Home"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\mainwindow.slint:191
+msgctxt "MainWindow"
+msgid "library"
+msgstr "Library"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\mainwindow.slint:200
+msgctxt "MainWindow"
+msgid "settings"
+msgstr "Settings"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\mainwindow.slint:208
+msgctxt "MainWindow"
+msgid "sources"
+msgstr "Sources"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\mainwindow.slint:271
+msgctxt "MainWindow"
+msgid "aria_cover_of"
+msgstr "Cover of"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\mainwindow.slint:271
+msgctxt "MainWindow"
+msgid "aria_album"
+msgstr "album"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\components\dialog.slint:87
+msgctxt "LoadingBox"
+msgid "cancel"
+msgstr "Cancel"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\components\infos.slint:14
+msgctxt "MusicInfos"
+msgid "aria_music_cover"
+msgstr "Music Cover"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\pages\home.slint:20
+msgctxt "HomePage"
+msgid "discover"
+msgstr "Discover"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\pages\settngs.slint:16
+msgctxt "SettingPage"
+msgid "about"
+msgstr "About"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\pages\sources.slint:42
+msgctxt "SourcePage"
+msgid "adding_source"
+msgstr "Adding source"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\pages\sources.slint:42
+msgctxt "SourcePage"
+msgid "pending"
+msgstr "Pending..."
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\pages\sources.slint:63
+msgctxt "SourcePage"
+msgid "sources"
+msgstr "Sources"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\pages\sources.slint:71
+msgctxt "SourcePage"
+msgid "enter_url"
+msgstr "Enter the url of the source"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\pages\sources.slint:75
+msgctxt "SourcePage"
+msgid "add_source"
+msgstr "Add Source"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\pages\sources.slint:81
+msgctxt "SourcePage"
+msgid "installed_sources"
+msgstr "Installed Sources"
+
+#: C:\Users\Rom1.PC-Monique\Documents\Developper\Rust\MusStream\ui\pages\sources.slint:102
+msgctxt "SourcePage"
+msgid "delete"
+msgstr "Delete"
