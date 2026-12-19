@@ -1,0 +1,24 @@
+import { Theme } from "../properties.slint";
+import { TextEdit } from "std-widgets.slint";
+export component SettingPage inherits Rectangle {
+    VerticalLayout {
+        height: 100%;
+        alignment: start;
+        spacing: 20px;
+        padding: 20px;
+        Text {
+            text: @tr("Settings");
+            font-size: Theme.h1;
+        }
+        VerticalLayout {
+            VerticalLayout {
+                Text {
+                    text: @tr("about");
+                }
+                TextEdit {
+                    text: "MusStream v0.2.1";
+                }
+            }
+        }
+    }
+}
